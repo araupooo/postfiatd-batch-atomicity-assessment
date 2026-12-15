@@ -1,0 +1,12 @@
+name: verify
+on: [push]
+jobs:
+  clean-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 --version && uname -a
+      - name: Verify committed manifest before regeneration
+        run: sha256sum -c evidence/SHA256SUMS
+      - run: bash run_all.sh
+      - run: cat evidence/harness.log evidence/SHA256SUMS
