@@ -1,0 +1,73 @@
+case=all-or-nothing-success result=ACCEPT applied=[0, 1, 2]
+case=all-or-nothing-rollback result=REJECT all-or-nothing-rollback applied=0
+case=only-one-first-success result=ACCEPT applied=[0]
+case=only-one-then-success result=ACCEPT applied=[1]
+case=until-failure-stops result=ACCEPT applied=[0, 1]
+case=independent-continues result=ACCEPT applied=[0, 2]
+case=independent-none-applied result=ACCEPT applied=[]
+case=mode-multiple-flags result=REJECT temINVALID_FLAG
+case=inner-count-one result=REJECT temARRAY_EMPTY
+case=inner-count-nine result=REJECT temARRAY_TOO_LARGE
+case=inner-count-eight-ok result=ACCEPT preflight
+case=nested-batch result=REJECT temINVALID
+case=disabled-inner-vault result=REJECT temINVALID_INNER_BATCH
+case=disabled-inner-loanpay result=REJECT temINVALID_INNER_BATCH
+case=duplicate-inner result=REJECT temREDUNDANT
+case=missing-inner-flag result=REJECT temINVALID_FLAG
+case=inner-signature-present result=REJECT temBAD_SIGNATURE
+case=inner-signers-present result=REJECT temBAD_SIGNER
+case=inner-pubkey-nonempty result=REJECT temBAD_REGKEY
+case=inner-fee-nonzero result=REJECT temBAD_FEE
+case=seq-and-ticket result=REJECT temSEQ_AND_TICKET
+case=neither-seq-nor-ticket result=REJECT temSEQ_AND_TICKET
+case=duplicate-seq-allornothing result=REJECT temREDUNDANT
+case=duplicate-seq-independent-allowed result=ACCEPT preflight
+case=unauthorized-inner-account result=REJECT temBAD_SIGNER
+case=authorized-inner-signer result=ACCEPT preflight
+case=signer-is-outer result=REJECT temBAD_SIGNER
+case=duplicate-signer result=REJECT temREDUNDANT
+case=counterparty-must-sign result=REJECT temBAD_SIGNER
+case=amendment-batch-off result=REJECT featureBatch-disabled
+case=fee-model-3-inner-1-signer result=ACCEPT base-fee-modelled=60
+case=fee-insufficient-modelled result=REJECT fee-insufficient
+case=account-delete-interaction-rollback result=REJECT all-or-nothing-rollback applied=0
+case=resource-exhaustion-max-batch result=ACCEPT inners=8 signers=8 base-fee-modelled=180
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=82bb64f08cc7ae632c0efe60954aa06d53ebb04f2f4eb0d838062c4084e2bd07 actual=a45efb1d7a196fd7458ed47a558c261163f1a8c45b9fc2da7400edb796ee8807 result=ABORT before-regeneration
+result case=account-delete-interaction-rollback final=REJECT all-or-nothing-rollback applied=0 expected=REJECT all-or-nothing-rollback applied=0
+result case=all-or-nothing-rollback final=REJECT all-or-nothing-rollback applied=0 expected=REJECT all-or-nothing-rollback applied=0
+result case=all-or-nothing-success final=ACCEPT applied=[0, 1, 2] expected=ACCEPT applied=[0, 1, 2]
+result case=amendment-batch-off final=REJECT featureBatch-disabled expected=REJECT featureBatch-disabled
+result case=authorized-inner-signer final=ACCEPT preflight expected=ACCEPT preflight
+result case=counterparty-must-sign final=REJECT temBAD_SIGNER expected=REJECT temBAD_SIGNER
+result case=disabled-inner-loanpay final=REJECT temINVALID_INNER_BATCH expected=REJECT temINVALID_INNER_BATCH
+result case=disabled-inner-vault final=REJECT temINVALID_INNER_BATCH expected=REJECT temINVALID_INNER_BATCH
+result case=duplicate-inner final=REJECT temREDUNDANT expected=REJECT temREDUNDANT
+result case=duplicate-seq-allornothing final=REJECT temREDUNDANT expected=REJECT temREDUNDANT
+result case=duplicate-seq-independent-allowed final=ACCEPT preflight expected=ACCEPT preflight
+result case=duplicate-signer final=REJECT temREDUNDANT expected=REJECT temREDUNDANT
+result case=fee-insufficient-modelled final=REJECT fee-insufficient expected=REJECT fee-insufficient
+result case=fee-model-3-inner-1-signer final=ACCEPT base-fee-modelled=60 expected=ACCEPT base-fee-modelled=60
+result case=independent-continues final=ACCEPT applied=[0, 2] expected=ACCEPT applied=[0, 2]
+result case=independent-none-applied final=ACCEPT applied=[] expected=ACCEPT applied=[]
+result case=inner-count-eight-ok final=ACCEPT preflight expected=ACCEPT preflight
+result case=inner-count-nine final=REJECT temARRAY_TOO_LARGE expected=REJECT temARRAY_TOO_LARGE
+result case=inner-count-one final=REJECT temARRAY_EMPTY expected=REJECT temARRAY_EMPTY
+result case=inner-fee-nonzero final=REJECT temBAD_FEE expected=REJECT temBAD_FEE
+result case=inner-pubkey-nonempty final=REJECT temBAD_REGKEY expected=REJECT temBAD_REGKEY
+result case=inner-signature-present final=REJECT temBAD_SIGNATURE expected=REJECT temBAD_SIGNATURE
+result case=inner-signers-present final=REJECT temBAD_SIGNER expected=REJECT temBAD_SIGNER
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=missing-inner-flag final=REJECT temINVALID_FLAG expected=REJECT temINVALID_FLAG
+result case=mode-multiple-flags final=REJECT temINVALID_FLAG expected=REJECT temINVALID_FLAG
+result case=neither-seq-nor-ticket final=REJECT temSEQ_AND_TICKET expected=REJECT temSEQ_AND_TICKET
+result case=nested-batch final=REJECT temINVALID expected=REJECT temINVALID
+result case=only-one-first-success final=ACCEPT applied=[0] expected=ACCEPT applied=[0]
+result case=only-one-then-success final=ACCEPT applied=[1] expected=ACCEPT applied=[1]
+result case=resource-exhaustion-max-batch final=ACCEPT inners=8 signers=8 base-fee-modelled=180 expected=ACCEPT inners=8 signers=8 base-fee-modelled=180
+result case=seq-and-ticket final=REJECT temSEQ_AND_TICKET expected=REJECT temSEQ_AND_TICKET
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=signer-is-outer final=REJECT temBAD_SIGNER expected=REJECT temBAD_SIGNER
+result case=unauthorized-inner-account final=REJECT temBAD_SIGNER expected=REJECT temBAD_SIGNER
+result case=until-failure-stops final=ACCEPT applied=[0, 1] expected=ACCEPT applied=[0, 1]
+harness=PASS
